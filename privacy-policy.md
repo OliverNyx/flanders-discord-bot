@@ -22,7 +22,3 @@ Flanders also stores anonymised data for the purposes of gathering metrics and t
 All data is stored in a secured, encrypted server accessible only by Flanders and the author(s) of Flanders.
 
 For any questions or concerns about personal data, users may contact us using any of the below details:
-
- ## Contact Details
-- **Support Server:** https://discord.gg/V6QFhuHgZA
-- **Discord Username:** mitchaw

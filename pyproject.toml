@@ -28,7 +28,7 @@ dev = [
 default-groups = ["dev"]
 
 [tool.uv.sources]
-compuglobal = { git = "https://github.com/MitchellAW/CompuGlobal.git" }
+compuglobal = { git = "https://github.com/OliverNyx/flanders-discord-bot.git" }
 
 [tool.ruff]
 line-length = 120

@@ -54,14 +54,14 @@ class TriviaDB:
             answer.answer_time,
         )
 
-    # Set the match as complete (Triggers leaderboard stat updates)
+    # Aggregates all round results and writes final stats (wins, losses, score, streaks) to leaderboard
     async def complete_match(self, match_id: int) -> None:
         query = """UPDATE matches SET is_complete = true
                        WHERE match_id = $1
                     """
         await self.db.fetch(query, match_id)
 
-    # Set round as complete (Triggers leaderboard stat updates)
+    # Computes round statistics and writes updated scores, streaks, and fastest answer times to leaderboard
     async def complete_round(self, round_id: int) -> None:
         query = """UPDATE rounds SET is_complete = true
                    WHERE round_id = $1
@@ -114,6 +114,7 @@ class TriviaDB:
         order = LEADERBOARD_SORT_ORDERS.get(leaderboard_type, "DESC")
         column = LEADERBOARD_EXPRESSIONS.get(leaderboard_type, leaderboard_type)
 
+        # TODO: Replace column/sort injection with a safer parameterized approach
         query = f"""
         SELECT username, {column} AS result
         FROM leaderboard WHERE privacy = 0

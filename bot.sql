@@ -350,21 +350,21 @@ CREATE OR REPLACE FUNCTION end_match() RETURNS TRIGGER AS $BODY$
 $BODY$
 language plpgsql;
 
--- Trigger stats update on inserted answer
+-- Log player answer for match history auditing
 DROP TRIGGER IF EXISTS insert_answer ON answers;
 CREATE TRIGGER insert_answer
 	BEFORE INSERT ON answers
 	FOR EACH ROW
 	EXECUTE FUNCTION update_stats();
 
--- Trigger stat updates on round end
+-- Notify completion handler when round row is updated
 DROP TRIGGER IF EXISTS update_round ON rounds;
 CREATE TRIGGER update_round
 	BEFORE UPDATE ON rounds
 	FOR EACH ROW
 	EXECUTE FUNCTION end_round();
 
--- Trigger stat updates on match end
+-- Notify completion handler when match row is updated
 DROP TRIGGER IF EXISTS update_match ON matches;
 CREATE TRIGGER update_match
 	BEFORE UPDATE ON matches

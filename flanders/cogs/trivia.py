@@ -68,6 +68,7 @@ class Trivia(commands.GroupCog, name="trivia", description="All commands related
 
         match_message = await interaction.original_response()
 
+        # TODO: Add error handling if question file is missing or malformed
         # Load question data from trivia file
         questions = await trivia_category.load_questions()
 

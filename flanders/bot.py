@@ -68,8 +68,9 @@ class FlandersBOT(commands.AutoShardedBot):
         # Remove default help command
         self.remove_command("help")
 
-        # Default configuration with cache
+        # Per-user screencap cache keyed by user_id for fast repeated lookups
         self.cached_screencaps: dict[int, tuple[Screencap, str]] = {}
+        # Stores pending user reminders, processed by the reminder background task
         self.reminders = []
         self.uptime = datetime.datetime.now(datetime.UTC)
 

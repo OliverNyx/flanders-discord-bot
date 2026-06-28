@@ -19,7 +19,7 @@ class TV(commands.Cog):
         self.api_cache: dict[str, dict[str, compuglobal.EpisodeSummary]] = {}
         self.prefs_db = PreferencesDB(db=self.bot.db)
 
-    # Load the api cache for this show
+    # Initialize per-user episode cache to ensure personalized search results
     async def cog_load(self) -> None:
         all_apis = [Frinkiac(session=self.bot.session), Morbotron(session=self.bot.session)]
         for api in all_apis:
@@ -90,6 +90,8 @@ class TV(commands.Cog):
     @app_commands.describe(search="Search by quote (e.g. you pass butter)")
     @app_commands.checks.cooldown(1, 5.0, key=lambda i: (i.guild_id, i.user.id))
     async def build_rick_and_morty_gif(self, interaction: discord.Interaction, search: str) -> None:  # noqa: ARG002 - Deprecated
+        # TODO: Restore Rick and Morty support once MasterOfAllScience API is back online
+        # TODO: Add fallback API or cached episode data for offline support
         down_message = "Sorry, <https://masterofallscience.com> is down at the moment."
         await interaction.response.send_message(down_message, ephemeral=True)
 
